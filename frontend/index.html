@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deal Intel: memory-aware account agent</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">DI</span>
+      <div>
+        <h1>Deal Intel</h1>
+        <p>Account agent that remembers every call. Powered by Hindsight memory.</p>
+      </div>
+    </div>
+    <div id="health" class="pill pill-muted">checking server...</div>
+  </header>
+
+  <main class="layout">
+    <!-- Left: accounts -->
+    <aside class="panel accounts">
+      <h2>Accounts</h2>
+      <div id="account-list" class="account-list"></div>
+      <div id="account-profile" class="profile"></div>
+      <button id="reset-btn" class="btn btn-danger" type="button">Reset memory for this account</button>
+      <p class="hint">Clears the Hindsight memory bank for this account only. The seed history can be reloaded with <code>python -m scripts.seed_history</code>.</p>
+    </aside>
+
+    <!-- Centre: chat -->
+    <section class="panel chat">
+      <div class="mode-bar">
+        <span class="label">Answer mode</span>
+        <div class="segmented" role="radiogroup" aria-label="Answer mode">
+          <button type="button" data-mode="with" class="seg active" role="radio" aria-checked="true">With memory</button>
+          <button type="button" data-mode="without" class="seg" role="radio" aria-checked="false">Without memory</button>
+          <button type="button" data-mode="compare" class="seg" role="radio" aria-checked="false">Side by side</button>
+        </div>
+      </div>
+
+      <div id="banner" class="banner" hidden></div>
+      <div id="thread" class="thread" aria-live="polite"></div>
+
+      <div class="suggestions" id="suggestions"></div>
+      <form id="composer" class="composer">
+        <textarea id="input" rows="2" maxlength="2000" placeholder="Ask about this account, e.g. What should I prepare before my call with Marcus?"></textarea>
+        <button id="send" class="btn btn-primary" type="submit">Send</button>
+      </form>
+    </section>
+
+    <!-- Right: memory -->
+    <aside class="panel memory">
+      <div class="memory-head">
+        <h2>Memory</h2>
+        <button id="refresh-btn" class="btn btn-small" type="button">Refresh</button>
+      </div>
+      <h3>Recalled for the last answer</h3>
+      <div id="recalled" class="memory-list"><p class="empty">Ask a question with memory on to see what was recalled.</p></div>
+      <h3>Retained in Hindsight for this account</h3>
+      <p id="retained-count" class="hint"></p>
+      <div id="retained" class="memory-list"></div>
+    </aside>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

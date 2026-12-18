@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: deal-intel
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    plan: starter
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false
+      - key: HINDSIGHT_BASE_URL
+        sync: false
+      - key: HINDSIGHT_API_KEY
+        sync: false
+      - key: MODEL_NAME
+        value: openai/gpt-oss-120b
+      - key: FALLBACK_MODEL_NAME
+        value: qwen/qwen3-32b
